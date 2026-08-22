@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Retail360 — Sales Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <span class="eyebrow">Module 01</span>
+  <h2>Sales Dashboard</h2>
+  <p>Live aggregate performance across the Rossmann store network, queried directly from SQL.</p>
+</div>
+
+<div class="kpi-row">
+  <div class="tag">
+    <div class="tag-label">Total Sales (Open Days)</div>
+    <div class="tag-value">€{{ total_sales }}</div>
+  </div>
+  <div class="tag">
+    <div class="tag-label">Avg Daily Sales / Store</div>
+    <div class="tag-value">€{{ avg_sales }}</div>
+  </div>
+  <div class="tag">
+    <div class="tag-label">Stores Tracked</div>
+    <div class="tag-value">{{ total_stores }}</div>
+  </div>
+</div>
+
+<div class="chart-row">
+  <div class="chart-card">
+    <h3>Avg Sales by Day of Week</h3>
+    <canvas id="dowChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Avg Sales by Segment</h3>
+    <canvas id="segmentChart"></canvas>
+  </div>
+</div>
+
+<div class="page-head" style="margin-top: 32px;">
+  <span class="eyebrow">Tableau Workbook</span>
+  <h2>Interactive Dashboard</h2>
+  <p>Full interactive version, built and published in Tableau Desktop.</p>
+</div>
+
+<div class="chart-card">
+<div class='tableauPlaceholder' id='viz1787389373343' style='position: relative'><noscript><a href='#'><img alt='Retail360 — Sales Dashboard ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;N6&#47;N6YRS5BJ3&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='shared&#47;N6YRS5BJ3' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;N6&#47;N6YRS5BJ3&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('dowChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ dow_labels | tojson }},
+    datasets: [{ label: 'Avg Sales (€)', data: {{ dow_values | tojson }}, backgroundColor: '#E2A33B', borderRadius: 0 }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, grid: { color: '#CBCFC2' } }, x: { grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById('segmentChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ segment_labels | tojson }},
+    datasets: [{ label: 'Avg Sales (€)', data: {{ segment_values | tojson }}, backgroundColor: '#2E6B5E', borderRadius: 0 }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: '#CBCFC2' } }, y: { grid: { display: false } } }
+  }
+});
+
+var divElement = document.getElementById('viz1787389373343');
+var vizElement = divElement.getElementsByTagName('object')[0];
+if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height='827px';}
+else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height='827px';}
+else { vizElement.style.width='100%';vizElement.style.height='1327px';}
+var scriptElement = document.createElement('script');
+scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+{% endblock %}

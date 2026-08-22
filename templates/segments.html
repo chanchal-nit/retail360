@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Retail360 — Customer Segments{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <span class="eyebrow">Module 03</span>
+  <h2>Customer Segments</h2>
+  <p>1,115 Rossmann stores grouped into five segments by promo cycle and competitive environment.</p>
+</div>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr><th>Store</th><th>Type</th><th>Assortment</th><th>Segment</th><th>Segment Name</th><th>Competition Dist. (m)</th></tr>
+</thead>
+<tbody>
+{% for store in stores %}
+<tr>
+<td>{{ store.Store }}</td>
+<td>{{ store.StoreType }}</td>
+<td>{{ store.Assortment }}</td>
+<td>{{ store.Segment }}</td>
+<td>{{ store.SegmentName }}</td>
+<td>{{ store.CompetitionDistance }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

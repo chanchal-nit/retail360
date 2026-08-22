@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Retail360{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="aisle-nav">
+  <a href="/dashboard" class="{{ 'active' if active_page == 'dashboard' else '' }}"><span class="num">01</span> Sales Dashboard</a>
+  <a href="/forecast" class="{{ 'active' if active_page == 'forecast' else '' }}"><span class="num">02</span> Demand Forecaster</a>
+  <a href="/segments" class="{{ 'active' if active_page == 'segments' else '' }}"><span class="num">03</span> Customer Segments</a>
+  <a href="/sql" class="{{ 'active' if active_page == 'sql' else '' }}"><span class="num">04</span> SQL Explorer</a>
+</nav>
+
+<header class="masthead">
+  <h1>RETAIL360</h1>
+  <p class="subtitle">Retail Intelligence Console — Rossmann Store Network</p>
+</header>
+
+<main class="content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <span>RETAIL360</span><span>·</span><span>SQL + PYTHON + ML + FLASK</span><span>·</span><span>BUILT BY CHANCHAL</span>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

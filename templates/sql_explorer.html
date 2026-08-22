@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Retail360 — SQL Explorer{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <span class="eyebrow">Module 04</span>
+  <h2>SQL Explorer</h2>
+  <p>Run read-only SQL queries directly against the Retail360 database (train + store tables).</p>
+</div>
+
+<form method="POST" class="panel">
+  <div class="field">
+    <label>SQL Query (SELECT only)</label>
+    <textarea name="query" rows="4" required>{{ query }}</textarea>
+  </div>
+  <button type="submit" class="btn-amber">Run Query</button>
+</form>
+
+<div class="page-head" style="margin: 20px 0 8px;">
+  <span class="eyebrow">Try one</span>
+</div>
+<div class="query-chips">
+  {% for eq in example_queries %}
+  <form method="POST" style="margin:0;">
+    <input type="hidden" name="query" value="{{ eq }}">
+    <button type="submit" class="query-chip">{{ eq }}</button>
+  </form>
+  {% endfor %}
+</div>
+
+{% if error %}
+<div class="tag error-tag">
+  <div class="tag-label">Query Error</div>
+  <p class="error-text">{{ error }}</p>
+</div>
+{% endif %}
+
+{% if columns %}
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr>{% for col in columns %}<td>{{ row[col] }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+
+{% endblock %}
