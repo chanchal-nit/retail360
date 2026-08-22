@@ -4,7 +4,7 @@ import pandas as pd
 import sqlite3
 
 app = Flask(__name__)
-model = joblib.load('models/demand_forecaster_model.pkl')
+model = joblib.load('models/demand_forecaster_model.pkl', mmap_mode='r')
 
 @app.route('/')
 def home():
