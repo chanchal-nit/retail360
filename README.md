@@ -61,7 +61,9 @@ pip install -r requirements.txt
 python3 app.py
 ```
 
-Visit `http://127.0.0.1:5001`
+Visit `http://127.0.0.1:5001` (port 5001 is used instead of Flask's default 5000, which conflicts with macOS AirPlay Receiver)
+
+**Note:** Not currently deployed live — the trained Random Forest model exceeds free-tier hosting memory limits (512MB). Runs locally without issue. A live deployment is planned once a paid hosting tier is in use.
 
 ## Dataset
 
